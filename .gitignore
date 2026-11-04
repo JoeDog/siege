@@ -13,6 +13,15 @@ include/stamp-h1
 lib/joedog/.libs/
 lib/joedog/libjoedog.la
 libtool
+utils/compile
+utils/config.guess
+utils/config.sub
+utils/depcomp
+utils/install-sh
+utils/ltmain.sh
+utils/missing
+utils/ar-lib
+utils/test-driver
 m4/*
 !m4/shell.m4
 
