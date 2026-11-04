@@ -219,9 +219,10 @@ url_set_hostname(URL this, char *hostname)
   return;
 }
 
-void 
+void
 url_set_redirect(URL this, BOOLEAN redir)
 {
+  if (this == NULL) return;
   this->redir = redir;
 }
 
@@ -233,6 +234,7 @@ url_set_conttype(URL this, char *type) {
 
 void
 url_set_method(URL this, METHOD method) {
+  if (this == NULL) return;
   this->method = method;
 }
 
@@ -243,6 +245,7 @@ url_set_method(URL this, METHOD method) {
 void
 url_set_postdata(URL this, char *postdata, size_t postlen)
 {
+  if (this == NULL) return;
   this->postlen   = postlen;
   this->postdata = xmalloc(this->postlen+1);
   memcpy(this->postdata, postdata, this->postlen);
@@ -426,6 +429,8 @@ url_is_redirect(URL this)
 void
 url_set_username(URL this, char *username) 
 {
+  if (this == NULL) return;
+
   size_t len = strlen(username);
 
   this->username = malloc(len+1);
@@ -437,6 +442,8 @@ url_set_username(URL this, char *username)
 void
 url_set_password(URL this, char *password) 
 {
+  if (this == NULL) return;
+
   size_t len = strlen(password);
 
   this->password = malloc(len+1);
